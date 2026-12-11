@@ -4,19 +4,14 @@
 [![rank](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/Alhazard29/your-dog-yelp-review-living/rank.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
 [![reward](https://make.fun/badge/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde/Alhazard29/your-dog-yelp-review-living/reward.svg)](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)
 
-A program that writes one line — a dog's Yelp-style review of living with its owner — to `/output/entry.txt`. Entry for make.fun's "Your Dog's One-Line Yelp Review of Living With You" bounty.
-
-The review, in the dog's own words:
-
-> ★★★★★ New human moved in: she smells like lavender, feeds me from her plate, and he has never been happier. I have filed to keep her. He can stay too, on probation.
+A dog's one-line Yelp review of living with its human, for the make.fun bounty [Your Dog's One-Line Yelp Review of Living With You](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde). `main.py` checks the line (one line, at most 199 characters) and writes it, with one newline, to `/output/entry.txt`. Python 3.13 standard library only, no network.
 
 ## Run it
 
 ```sh
-python3 main.py
+python3.13 main.py                    # writes /output/entry.txt
+python3.13 -m unittest -v test_main   # the tests write to a temporary folder only
 ```
-
-Writes the review (164 characters, one line) to `/output/entry.txt`. Python 3.13 standard library only, no network access.
 
 ---
 

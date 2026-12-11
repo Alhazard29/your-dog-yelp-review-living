@@ -56,6 +56,16 @@ class ValidateTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 main.validate(bad)
 
+    def test_rejects_a_space_at_either_end(self):
+        for bad in (" good dog", "good dog ", "\tgood dog"):
+            with self.assertRaises(ValueError):
+                main.validate(bad)
+
+    def test_rejects_what_is_not_text(self):
+        for bad in (None, 5, b"good dog"):
+            with self.assertRaises(ValueError):
+                main.validate(bad)
+
     def test_limit_is_inclusive(self):
         self.assertEqual(main.validate("w" * 199), "w" * 199)
         with self.assertRaises(ValueError):
@@ -98,6 +108,17 @@ class WriteTests(unittest.TestCase):
         main.main()
         after = stat.S_IMODE(os.stat(self.folder.name).st_mode)
         self.assertEqual(before, after)
+
+    def test_a_mode_it_may_not_set_does_not_fail_the_run(self):
+        real_chmod = os.chmod
+
+        def refuse(path, mode):
+            raise PermissionError("not the owner")
+
+        os.chmod = refuse
+        self.addCleanup(setattr, os, "chmod", real_chmod)
+        main.main()
+        self.assertEqual(self.read_bytes(), (EXPECTED + "\n").encode("utf-8"))
 
     def test_only_entry_txt_is_written(self):
         main.main()
